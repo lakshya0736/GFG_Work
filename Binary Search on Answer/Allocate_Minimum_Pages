@@ -1,0 +1,31 @@
+class Solution {
+    public int findPages(int[] arr, int k) {
+        if(k>arr.length) return -1;
+        long max = arr[0];
+               long total = 0;
+               for(int i=0;i<arr.length;i++){
+                   max = Math.max(max,arr[i]);
+                   total+=arr[i];
+               }
+               long low = max, high = total;
+               long ans = 0;
+               while(low<=high){
+                   long mid = (low+high)/2;
+                   long sum = 0;
+                   long count =1;
+                   for(int i=0;i<arr.length;i++){
+                       sum+=arr[i];
+                       if(sum>mid){
+                           count++;
+                           sum = arr[i];
+                       }
+                   }
+                   if(count<=k){
+                       ans = mid;
+                       high = mid-1;
+                   }
+                   else low = mid+1;
+               }
+               return (int)ans;
+    }
+}
